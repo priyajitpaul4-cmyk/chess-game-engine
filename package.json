@@ -1,13 +1,15 @@
 {
   "name": "chess-game-engine",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "format": "prettier --write ."
   },
@@ -17,17 +19,23 @@
     "react-dom": "^18.3.1"
   },
   "devDependencies": {
+    "@eslint/js": "^9.9.0",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
     "@types/react": "^18.3.3",
     "@types/react-dom": "^18.3.0",
     "@vitejs/plugin-react": "^4.3.1",
-    "typescript": "^5.5.4",
-    "vite": "^5.4.0",
-    "vitest": "^2.0.5",
     "eslint": "^9.9.0",
-    "@eslint/js": "^9.9.0",
+    "jsdom": "^31.2.0",
+    "prettier": "^3.3.3",
+    "typescript": "^5.5.4",
     "typescript-eslint": "^8.1.0",
-    "prettier": "^3.3.3"
+    "vite": "^5.4.0",
+    "vitest": "^2.0.5"
   },
-  "description": "Browser chess game with a custom search engine (negamax, alpha-beta, quiescence, TT) in a Web Worker",
-  "license": "MIT"
+  "description": "Browser chess game with a perft-verified 0x88 engine (negamax, alpha-beta, Zobrist TT, quiescence, null-move) driven over UCI in a Web Worker",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
 }

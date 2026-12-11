@@ -1,0 +1,1 @@
+Optional: place a single-file Stockfish.js build here as `stockfish.js` (from the official stockfish.js releases), then pick "Stockfish" in Settings. Without it the app falls back to the custom engine.
