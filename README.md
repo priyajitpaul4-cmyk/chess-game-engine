@@ -7,9 +7,13 @@ The engine is not a minimax wrapper around `chess.js`. It has its own 0x88 board
 generator, Zobrist hashing, transposition table, null-move pruning, late-move reductions and quiescence
 search — all verified with `perft` against the standard reference positions.
 
-**Live demo:** _add your GitHub Pages URL after the first deploy_ (`https://<user>.github.io/chess-game-engine/`).
 
----
+<p align="center">
+  <a href="https://priyajitpaul4-cmyk.github.io/chess-game-engine/" target="_blank">
+    <img src="https://img.shields.io/badge/♟%20PLAY%20LIVE%20DEMO-238636?style=for-the-badge&logo=google-chrome&logoColor=white" alt="Play Live Demo" />
+  </a>
+</p>
+
 
 ## What is inside
 
@@ -24,21 +28,6 @@ search — all verified with `perft` against the standard reference positions.
 | **Evaluation** | material, tapered piece-square tables, mobility, pawn structure, bishop pair, rooks, king safety |
 | **Board** (`Position`) | 0x88 array, make/unmake, attack detection, legal moves, perft, Zobrist key |
 
-```mermaid
-flowchart LR
-  UI[React UI] --> GC[GameController · chess.js]
-  UI --> EA[ChessEngine interface]
-  EA --> CA[CustomEngineAdapter]
-  EA --> SA[StockfishAdapter · optional]
-  CA -- UCI text --> W[Web Worker]
-  W --> U[UciEngine]
-  U --> S[Searcher]
-  S --> P[Position · 0x88 + Zobrist]
-  S --> E[Evaluation]
-  S --> TT[Transposition table]
-  U --> B[Opening book]
-  SA -- UCI text --> SF[stockfish.js]
-```
 
 ## Features
 
